@@ -15,7 +15,10 @@ export async function getClasses(modId) {
 }
 
 export async function createClass(modId, classNumber, className) {
-  await supabase.from('classes').insert({ mod_id: modId, class_number: classNumber, class_name: className });
+  const { data, error } = await supabase.from('classes').insert({ mod_id: modId, class_number: classNumber, class_name: className });
+  if (error) {
+    console.error("Supabase Error saving class:", error);
+  }
   revalidatePath(`/mods/${modId}`);
 }
 
@@ -28,12 +31,18 @@ export async function getTodos() {
 }
 
 export async function createTodo(modId, className, text) {
-  await supabase.from('todos').insert({ mod_id: modId, class_name: className, text });
+  const { data, error } = await supabase.from('todos').insert({ mod_id: modId, class_name: className, text });
+  if (error) {
+    console.error("Supabase Error saving todo:", error);
+  }
   revalidatePath(`/mods/${modId}`);
   revalidatePath('/');
 }
 
 export async function updateTodoScheduledTime(todoId, scheduledTime) {
-  await supabase.from('todos').update({ scheduled_time: scheduledTime }).eq('id', todoId);
+  const { data, error } = await supabase.from('todos').update({ scheduled_time: scheduledTime }).eq('id', todoId);
+  if (error) {
+    console.error("Supabase Error updating todo:", error);
+  }
   revalidatePath('/');
 }

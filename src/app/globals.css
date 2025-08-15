@@ -274,3 +274,62 @@ h1, h2, h3, h4, h5 {
 .schedule-cell:nth-child(7n) {
   border-right: none;
 }
+
+/* Snail Component Styles (Horizontal Layout at the Top) */
+.snail-container-horizontal {
+  position: fixed;
+  top: 20px; /* Moved to the top of the screen */
+  right: 20px;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+}
+
+.snail-icon {
+  font-size: 4rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  animation: pulse 2s infinite;
+  margin-left: 20px;
+}
+
+.snail-icon:hover {
+  transform: scale(1.1);
+}
+
+.snail-speech-bubble {
+  background-color: #fff;
+  border: 2px solid #333;
+  border-radius: 20px;
+  padding: 10px 15px;
+  margin-right: 10px;
+  position: relative;
+  max-width: 300px;
+  font-family: sans-serif;
+  font-size: 1rem;
+}
+
+.snail-speech-bubble p {
+  margin: 0;
+}
+
+.snail-speech-bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%; /* Adjusted to point to the middle */
+  right: -10px;
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-left-color: #fff;
+  border-bottom-color: transparent;
+  border-right: 0;
+  border-top-color: transparent;
+  transform: translateY(-50%); /* Adjusted to center the pointer */
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}

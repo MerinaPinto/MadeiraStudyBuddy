@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState } from 'react'; // <-- Ensure useState is imported
 import Calendar from '../components/Calendar';
 import { useMod } from '../context/ModContext';
 import { updateTodoScheduledTime } from './actions';
+import Snail from '../components/Snail'; // <-- Import the Snail component
 
 export default function HomePageContent({ allTodos }) {
   const { selectedMod, setSelectedMod } = useMod();
@@ -22,7 +23,6 @@ export default function HomePageContent({ allTodos }) {
   const handleUpdateTodoTime = async (todoId, scheduledTime) => {
     await updateTodoScheduledTime(todoId, scheduledTime);
     
-    // Update the local state to immediately reflect the change
     const updatedTodos = todos.map(todo => 
       String(todo.id) === todoId ? { ...todo, scheduled_time: scheduledTime } : todo
     );
@@ -45,7 +45,7 @@ export default function HomePageContent({ allTodos }) {
           ))}
         </select>
       </div>
-
+      <Snail /> {/* <-- Add the Snail component here */}
       <Calendar todos={todos} updateTodoScheduledTime={handleUpdateTodoTime} />
 
       {selectedMod && (
@@ -65,6 +65,7 @@ export default function HomePageContent({ allTodos }) {
           </ul>
         </div>
       )}
+   
     </div>
   );
 }

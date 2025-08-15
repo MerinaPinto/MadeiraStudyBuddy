@@ -6,13 +6,16 @@ import { createTodo } from '../app/actions';
 export function TodoListWithGlobalState({ modId, className, todos }) {
   const [newTodo, setNewTodo] = useState('');
 
-  const handleAddTodo = async (e) => {
-    e.preventDefault();
-    if (newTodo.trim() !== '') {
-      await createTodo(modId, className, newTodo);
-      setNewTodo('');
-    }
-  };
+  // In src/components/TodoList.js
+
+const handleAddTodo = async (e) => {
+  e.preventDefault();
+  if (newTodo.trim() !== '') {
+    // Ensure modId is passed here
+    await createTodo(modId, className, newTodo); 
+    setNewTodo('');
+  }
+};
 
   return (
     <div className="todo-list">

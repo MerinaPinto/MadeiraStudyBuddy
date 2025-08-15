@@ -6,9 +6,12 @@ import { createClass } from '../app/actions';
 export default function ClassForm({ modId, classNumber, initialClassName }) {
   const [className, setClassName] = useState(initialClassName || '');
 
-  const handleSubmit = async (e) => {
+  // In src/components/ClassForm.js
+
+const handleSubmit = async (e) => {
     e.preventDefault();
-    await createClass(modId, classNumber, className);
+    // Ensure modId is passed here
+    await createClass(modId, classNumber, className); 
     alert('Class saved!');
   };
 

@@ -1,8 +1,6 @@
-import { getClasses, getTodos } from '../actions'; // This is the correct path
+import { getClasses, getTodos } from '../../actions'; // Corrected import path
 import ClassForm from '@/components/ClassForm';
 import { TodoListWithGlobalState } from '@/components/TodoList';
-
-// ... (rest of the code)
 
 export default async function ModDetailPage({ params }) {
   const { modId } = params;
